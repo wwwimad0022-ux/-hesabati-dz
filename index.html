@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>معاون DZ | دليل الإجراءات والوثائق</title>
+<meta name="description" content="معاون DZ يساعدك على العثور على الوثائق والخطوات والنماذج التي تحتاجها في الجزائر.">
+<style>
+:root{--g:#087a55;--g2:#075c43;--bg:#f4f7f6;--text:#14201c;--muted:#687771;--card:#fff;--line:#e1e9e5}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+header{background:linear-gradient(135deg,var(--g2),var(--g));color:white;padding:28px 18px 70px}
+nav{max-width:1100px;margin:auto;display:flex;justify-content:space-between;align-items:center;font-weight:800}
+.logo{font-size:22px}.hero{max-width:900px;margin:55px auto 0;text-align:center}.hero h1{font-size:clamp(30px,6vw,52px);margin:0 0 12px}.hero p{font-size:18px;opacity:.92;margin:0 auto 24px;max-width:700px}
+.search{display:flex;gap:8px;background:white;padding:8px;border-radius:15px;max-width:720px;margin:auto;box-shadow:0 15px 40px #0002}.search input{flex:1;border:0;outline:0;padding:13px;font-size:16px}.search button{border:0;background:var(--g);color:white;border-radius:10px;padding:0 20px;font-weight:800}
+main{max-width:1100px;margin:-38px auto 50px;padding:0 16px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:15px}.card{background:var(--card);border:1px solid var(--line);border-radius:17px;padding:20px;box-shadow:0 8px 25px #173b2c0a}.card h2{font-size:19px;margin:0 0 8px}.card p{color:var(--muted);line-height:1.6;margin:0}.icon{font-size:30px;margin-bottom:10px}.tools{margin-top:28px}.tools h2{margin-bottom:15px}.tool{display:none}.tool.active{display:block}.panel{background:white;border:1px solid var(--line);border-radius:17px;padding:22px;margin-top:18px}.panel input,.panel textarea,.panel select{width:100%;padding:12px;border:1px solid #ccd8d3;border-radius:10px;margin:7px 0;font-size:15px}.btn{border:0;background:var(--g);color:#fff;padding:12px 18px;border-radius:10px;font-weight:800;cursor:pointer}.result{margin-top:14px;background:#eef8f3;padding:15px;border-radius:12px;line-height:1.8}.chips{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}.chip{border:1px solid var(--line);background:white;padding:9px 12px;border-radius:999px;cursor:pointer}.notice{font-size:13px;color:var(--muted);margin-top:12px}footer{text-align:center;color:var(--muted);padding:30px 15px}
+@media(max-width:600px){.search{flex-direction:column}.search button{height:44px}.hero{margin-top:38px}}
+</style>
+</head>
+<body>
+<header>
+<nav><div class="logo">🇩🇿 معاون DZ</div><div>مجاني • سريع • بسيط</div></nav>
+<div class="hero">
+<h1>واش تحتاج؟ نعاونك تلقاه.</h1>
+<p>دليل مبسط للوثائق والإجراءات والنماذج في الجزائر. اختر الخدمة أو ابحث عليها.</p>
+<div class="search"><input id="q" placeholder="مثال: طلب عمل، جواز سفر، منحة..." oninput="filterCards()"><button onclick="filterCards()">بحث</button></div>
+</div>
+</header>
+
+<main>
+<div class="chips">
+<button class="chip" onclick="showTool('job')">💼 طلب عمل</button>
+<button class="chip" onclick="showTool('stage')">🎓 طلب تربص</button>
+<button class="chip" onclick="showTool('leave')">📝 طلب خطي</button>
+<button class="chip" onclick="showTool('check')">✅ قائمة وثائق</button>
+</div>
+
+<section id="cards" class="grid">
+<div class="card searchable" data-text="جواز سفر وثائق passport"><div class="icon">🛂</div><h2>جواز السفر</h2><p>اعرف ما الذي يجب تحضيره قبل التوجه للإجراء.</p></div>
+<div class="card searchable" data-text="بطاقة التعريف الهوية"><div class="icon">🪪</div><h2>بطاقة التعريف</h2><p>صفحة إرشادية مبسطة للوثائق والخطوات.</p></div>
+<div class="card searchable" data-text="طلب عمل عمل emploi cv"><div class="icon">💼</div><h2>طلب العمل</h2><p>أنشئ طلب عمل مرتباً في ثوانٍ.</p></div>
+<div class="card searchable" data-text="تربص stage طلب تربص"><div class="icon">🎓</div><h2>طلب تربص</h2><p>أنشئ نموذج طلب تربص قابل للنسخ والطباعة.</p></div>
+<div class="card searchable" data-text="طلب خطي demande طلب إداري"><div class="icon">📝</div><h2>طلب خطي</h2><p>مولّد نماذج للطلبات الإدارية الشائعة.</p></div>
+<div class="card searchable" data-text="منحة bourse طالب جامعة"><div class="icon">🎒</div><h2>المنح والجامعة</h2><p>مساحة مخصصة لاحقاً للأدلة الرسمية الخاصة بالطلبة.</p></div>
+<div class="card searchable" data-text="سكن logement"><div class="icon">🏠</div><h2>السكن</h2><p>أدلة وإجراءات تُضاف مع روابط المصادر الرسمية.</p></div>
+<div class="card searchable" data-text="وثائق إدارية ملف documents"><div class="icon">📂</div><h2>الوثائق الإدارية</h2><p>ابحث عن الإجراء الذي تحتاجه بسرعة.</p></div>
+</section>
+
+<section class="tools">
+<h2>🛠️ أدوات الموقع</h2>
+
+<div id="job" class="tool panel">
+<h2>مولّد طلب عمل</h2>
+<input id="jname" placeholder="الاسم واللقب"><input id="jcompany" placeholder="اسم المؤسسة">
+<input id="jrole" placeholder="المنصب المطلوب"><input id="jphone" placeholder="رقم الهاتف">
+<button class="btn" onclick="makeJob()">إنشاء الطلب</button>
+<div id="jobResult" class="result"></div>
+</div>
+
+<div id="stage" class="tool panel">
+<h2>مولّد طلب تربص</h2>
+<input id="sname" placeholder="الاسم واللقب"><input id="suniv" placeholder="الجامعة/المعهد">
+<input id="sfield" placeholder="التخصص"><input id="scompany" placeholder="المؤسسة المستقبلة">
+<button class="btn" onclick="makeStage()">إنشاء الطلب</button>
+<div id="stageResult" class="result"></div>
+</div>
+
+<div id="leave" class="tool panel">
+<h2>مولّد طلب خطي</h2>
+<input id="lname" placeholder="الاسم واللقب"><input id="lplace" placeholder="الجهة الموجه إليها الطلب">
+<textarea id="lreason" rows="4" placeholder="موضوع الطلب أو السبب"></textarea>
+<button class="btn" onclick="makeLetter()">إنشاء الطلب</button>
+<div id="letterResult" class="result"></div>
+</div>
+
+<div id="check" class="tool panel">
+<h2>قائمة وثائق شخصية</h2>
+<label><input type="checkbox"> نسخة بطاقة التعريف</label><br>
+<label><input type="checkbox"> صور شمسية</label><br>
+<label><input type="checkbox"> شهادة إقامة</label><br>
+<label><input type="checkbox"> وثيقة الحالة المدنية</label><br>
+<label><input type="checkbox"> وثائق إضافية حسب الإجراء</label>
+<p class="notice">هذه قائمة عامة للتنظيم وليست بديلاً عن المصدر الرسمي. قبل أي إجراء، تحقق من الجهة الإدارية المختصة.</p>
+</div>
+</section>
+</main>
+
+<footer>© 2026 معاون DZ — مشروع تجريبي. المعلومات الإجرائية يجب التحقق منها من المصادر الرسمية قبل الاستعمال.</footer>
+
+<script>
+function showTool(id){document.querySelectorAll('.tool').forEach(x=>x.classList.remove('active'));document.getElementById(id).classList.add('active');document.getElementById(id).scrollIntoView({behavior:'smooth',block:'start'});}
+function filterCards(){let q=document.getElementById('q').value.trim().toLowerCase();document.querySelectorAll('.searchable').forEach(c=>c.style.display=(!q||c.dataset.text.toLowerCase().includes(q))?'block':'none');}
+function makeJob(){let n=jname.value,c=jcompany.value,r=jrole.value,p=jphone.value;jobResult.innerHTML=`إلى السيد/السيدة مسؤول الموارد البشرية في <b>${c||'المؤسسة'}</b><br><br>الموضوع: طلب توظيف لمنصب ${r||'...' }<br><br>يشرفني أن أتقدم إلى سيادتكم بهذا الطلب قصد الاستفادة من فرصة توظيف في مؤسستكم، وأضع خبرتي ومهاراتي تحت تصرفكم.<br><br>الاسم واللقب: ${n||'...'}<br>الهاتف: ${p||'...'}`} 
+function makeStage(){let n=sname.value,u=suniv.value,f=sfield.value,c=scompany.value;stageResult.innerHTML=`الموضوع: طلب تربص<br><br>يشرفني أن أتقدم إلى مؤسستكم بطلب إجراء تربص في مجال <b>${f||'...'}</b>، وذلك في إطار مساري الدراسي في ${u||'...'}.<br><br>الاسم واللقب: ${n||'...'}<br>المؤسسة المستقبلة: ${c||'...'}`}
+function makeLetter(){let n=lname.value,l=lplace.value,r=lreason.value;letterResult.innerHTML=`إلى السيد/السيدة: ${l||'...' }<br><br>الموضوع: طلب<br><br>يشرفني أن أتقدم إلى سيادتكم بهذا الطلب المتمثل في: ${r||'...'}.<br><br>وتفضلوا بقبول فائق الاحترام والتقدير.<br><br>الاسم واللقب: ${n||'...'}`}
+</script>
+</body>
+</html>
